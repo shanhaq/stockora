@@ -316,7 +316,7 @@ interface BatchDao {
     @Query("UPDATE inventory_batches SET qtyRemaining = :qty, updatedAt = :now, pending = 1 WHERE id = :id")
     suspend fun setRemaining(id: String, qty: Double, now: Long)
 
-    @Query("UPDATE inventory_batches SET quantityReceived = :qty, updatedAt = :now, pending = 1 WHERE id = :id")
+    @Query("UPDATE inventory_batches SET qtyReceived = :qty, updatedAt = :now, pending = 1 WHERE id = :id")
     suspend fun setReceived(id: String, qty: Double, now: Long)
 }
 
