@@ -43,4 +43,5 @@ Repo: https://github.com/shanhaq/stockora — APK via GitHub Actions.
 - PDF via Android PdfDocument (no heavy deps); CSV via SAF ACTION_CREATE_DOCUMENT.
 
 ## NOW
-P1/P2 done, preview gate built → waiting design pick, then P4 onwards.
+P1/P2 done, first CI build GREEN (run 48591913962). Preview gate built and
+open in Chrome → waiting design pick, then P4 (data layer) onwards.

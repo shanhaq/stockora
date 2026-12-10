@@ -204,8 +204,7 @@ create table if not exists public.inventory_batches (
   notes              text default '',
   created_at         bigint not null default (extract(epoch from now()) * 1000)::bigint,
   updated_at         bigint not null default (extract(epoch from now()) * 1000)::bigint,
-  deleted            boolean not null default false,
-  unique (shop_id, product_id, batch_no)
+  deleted            boolean not null default false
 );
 
 create index if not exists idx_batches_shop_product on public.inventory_batches(shop_id, product_id);
