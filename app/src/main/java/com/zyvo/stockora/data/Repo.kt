@@ -309,7 +309,7 @@ class StockoraRepo(val db: StockoraDb) {
                 )
                 recalcStock(line.productId)
             }
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_PURCHASE, "Purchase saved",
@@ -376,7 +376,7 @@ class StockoraRepo(val db: StockoraDb) {
                 shopId, actorId, "STOCK_${type}", "product", productId,
                 "${fmtQty(quantity)} ${product.unit} · ${note.ifBlank { type }}"
             )
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_ADJUSTMENT, "Stock $type",
@@ -498,7 +498,7 @@ class StockoraRepo(val db: StockoraDb) {
             applyBatchDelta(batch, -quantity, now)
             writeMovement(product, batch, MOVE_RETURN, -quantity, "Return: $reason $note", actorId, now)
             recalcStock(productId)
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_ADJUSTMENT, "Return recorded",
@@ -518,7 +518,7 @@ class StockoraRepo(val db: StockoraDb) {
         val expired = batchDao.expiredList(shopId, now)
 
         lowStock.forEach { p ->
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_LOW_STOCK, "Low stock: ${p.name}",
@@ -530,7 +530,7 @@ class StockoraRepo(val db: StockoraDb) {
         expiring.forEach { b ->
             val p = productDao.byId(b.productId) ?: return@forEach
             val days = ((b.expiryDate ?: now) - now) / 86_400_000L
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_EXPIRY, "Expiring in ${days.coerceAtLeast(0)} day(s): ${p.name}",
@@ -541,7 +541,7 @@ class StockoraRepo(val db: StockoraDb) {
         }
         expired.forEach { b ->
             val p = productDao.byId(b.productId) ?: return@forEach
-            notify(
+            addNotification(
                 shopId,
                 AppNotificationDraft(
                     NOTIF_EXPIRED, "Expired: ${p.name}",
@@ -665,7 +665,7 @@ class StockoraRepo(val db: StockoraDb) {
         )
     }
 
-    private suspend fun notify(shopId: String, draft: AppNotificationDraft) {
+    suspend fun addNotification(shopId: String, draft: AppNotificationDraft) {
         notificationDao.clearDuplicates(shopId, draft.type, draft.refId)
         notificationDao.upsert(
             NotificationEntity(

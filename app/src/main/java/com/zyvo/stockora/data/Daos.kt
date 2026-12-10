@@ -41,6 +41,9 @@ interface UserDao {
     @Query("SELECT * FROM users WHERE id = :id")
     suspend fun byId(id: String): User?
 
+    @Query("SELECT * FROM users WHERE id = :id")
+    fun observeById(id: String): Flow<User?>
+
     @Query("SELECT COUNT(*) FROM users WHERE shopId = :shopId AND deleted = 0")
     suspend fun count(shopId: String): Int
 
