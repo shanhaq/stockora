@@ -392,7 +392,10 @@ create policy profiles_select on public.profiles for select
 
 drop policy if exists profiles_insert on public.profiles;
 create policy profiles_insert on public.profiles for insert
-  with check (id = auth.uid());
+  with check (
+    id = auth.uid()
+    or (shop_id = public.current_shop_id() and public.current_role() = 'OWNER')
+  );
 
 drop policy if exists profiles_update on public.profiles;
 create policy profiles_update on public.profiles for update
