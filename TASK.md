@@ -43,7 +43,6 @@ Repo: https://github.com/shanhaq/stockora — APK via GitHub Actions.
 - PDF via Android PdfDocument (no heavy deps); CSV via SAF ACTION_CREATE_DOCUMENT.
 
 ## NOW
-P4-P20 implemented locally and pushed (data, sync, all 15 screens, nav shell,
-drawer, theme modes, users/devices, backup, reports with CSV/PDF export).
-P21 in progress: compiling via GitHub Actions now — fix any compile errors,
-then build+install test the APK, finalize README/SETUP docs.
+P4-P20 done. CI build GREEN (run 48610458239) → release apk-7 with
+app-debug.apk. README setup steps final. P21 remaining: user install test on
+the phone, connect Supabase project, verify sync between two devices.

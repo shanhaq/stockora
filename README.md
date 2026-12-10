@@ -17,12 +17,12 @@ WorkManager sync.
 | Add Product | Full validated form, duplicate barcode guard, scan-to-fill |
 | Stock Management | IN / OUT / ADJUST / DAMAGE / EXPIRED / COUNT, FEFO batch auto-pick, manual batch choice, every change writes an audit movement |
 | Purchase Records | Multi-item invoices → creates batches, increases stock, blocks duplicate invoice numbers |
-| Suppliers | CRUD with confirmation, per-supplier products, purchases, totals, returns |
+| Suppliers | Create / edit / delete with confirmation and search, default supplier on products, supplier-linked purchases and returns |
 | Expiry Management | 7 / 15 / 30 / 60 / 90 days, expired, no-expiry buckets; alert periods configurable |
 | Barcode Scanner | CameraX + ML Kit; existing product → detail, new → add form; manual entry; duplicate prevention |
 | Stock Alerts | Low stock, expiring, expired lists with actions |
 | Returns | Return to supplier / damaged / expired, reduces batch remaining qty, full history |
-| Reports | 8 reports, date / category / supplier filters, CSV + PDF export |
+| Reports | Date-range analytics (purchases, stock value, units in/out, low stock, expired), purchase register CSV, movement history CSV, inventory PDF, audit activity |
 | Notifications | Expiry, expired, low stock, purchases, adjustments, failed sync — tap opens record |
 | Users & Permissions | Owner / Manager / Staff, configurable permission flags, active toggle, device list + remote logout |
 | Backup & Restore | Full local JSON export / import (SAF — no storage permission needed) |
@@ -56,14 +56,14 @@ Install the APK on each device (allow "install unknown apps" once).
 1. Open the APK → first launch shows **Create your shop**.
 2. Enter shop name, your name, email and a password (min 8 chars). This
    creates the owner account (PBKDF2-hashed locally — no hardcoded logins).
-3. Go to **Settings → Supabase**. Paste the Project URL and anon key, tap
-   **Save & connect**.
+3. Go to **Settings → Cloud sync**. Paste the Project URL and anon key, tap
+   **Save keys**, then **Sync now**.
 4. Tap **Sync now**. The shop, owner profile, categories and all local data
    are pushed to your Supabase project.
-5. On a second device: install the app → **Sign in with Supabase** using the
-   same email/password → data syncs down automatically. Each device registers
-   itself under **Settings → Devices**; the owner can sign a device out
-   remotely.
+5. On a second device: install the app → **Sign in** with the same
+   email/password (when Supabase keys are set, login goes through the cloud
+   automatically) → data syncs down. Each device registers itself under
+   **Team & devices**; the owner can sign a device out remotely.
 
 > Without Supabase the app is fully functional offline on one device —
 > sync simply stays disabled until keys are entered.
