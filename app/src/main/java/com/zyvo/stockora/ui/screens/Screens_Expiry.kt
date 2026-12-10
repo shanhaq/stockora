@@ -321,7 +321,7 @@ fun ScannerScreen(vm: AppViewModel, onBack: () -> Unit, onNavigate: (String) -> 
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(12.dp))
-                PrimaryButton("Scan a barcode") { showScan = true }
+                PrimaryButton("Scan a barcode", onClick = { showScan = true })
             }
 
             if (code != null) {
@@ -347,7 +347,7 @@ fun ScannerScreen(vm: AppViewModel, onBack: () -> Unit, onNavigate: (String) -> 
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Spacer(Modifier.height(10.dp))
-                        SecondaryButton("Add product") { onNavigate("product_edit") }
+                        SecondaryButton("Add product", onClick = { onNavigate("product_edit") })
                     }
                 }
             }

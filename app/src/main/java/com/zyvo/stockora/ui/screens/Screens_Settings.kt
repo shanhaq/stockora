@@ -119,15 +119,20 @@ fun SettingsScreen(vm: AppViewModel, onMenu: () -> Unit, onBack: () -> Unit) {
                         color = if (shopMsg.startsWith("Saved")) OkColor else MaterialTheme.colorScheme.error)
                 }
                 Spacer(Modifier.height(10.dp))
-                PrimaryButton("Save shop profile", loading = shopBusy, enabled = name.isNotBlank()) {
-                    shopBusy = true; shopMsg = ""
-                    scope.launch {
-                        vm.saveShop(name, address, phone, currency, ownerName)
-                            .onSuccess { shopMsg = "Saved" }
-                            .onFailure { shopMsg = it.message ?: "Could not save" }
-                        shopBusy = false
-                    }
-                }
+                PrimaryButton(
+                    "Save shop profile",
+                    onClick = {
+                        shopBusy = true; shopMsg = ""
+                        scope.launch {
+                            vm.saveShop(name, address, phone, currency, ownerName)
+                                .onSuccess { shopMsg = "Saved" }
+                                .onFailure { shopMsg = it.message ?: "Could not save" }
+                            shopBusy = false
+                        }
+                    },
+                    loading = shopBusy,
+                    enabled = name.isNotBlank()
+                )
             }
 
             // ------------------------------------------------------------ cloud
@@ -331,7 +336,7 @@ fun SettingsScreen(vm: AppViewModel, onMenu: () -> Unit, onBack: () -> Unit) {
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                SecondaryButton("Sign out") { showLogout = true }
+                SecondaryButton("Sign out", onClick = { showLogout = true })
             }
 
             // ------------------------------------------------------------- about

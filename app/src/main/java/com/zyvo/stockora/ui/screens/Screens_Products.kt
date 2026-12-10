@@ -295,7 +295,7 @@ fun ProductEditScreen(vm: AppViewModel, productId: String?, onBack: () -> Unit, 
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
-                        SecondaryButton("Choose image") { imagePicker.launch("image/*") }
+                        SecondaryButton("Choose image", onClick = { imagePicker.launch("image/*") })
                         TextButton(onClick = { imageUrl = null }) { Text("Remove", style = MaterialTheme.typography.bodySmall) }
                     }
                 }

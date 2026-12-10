@@ -16,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.zyvo.stockora.ui.AppViewModel
 import com.zyvo.stockora.ui.components.*
 import kotlinx.coroutines.launch
@@ -168,13 +169,13 @@ fun AuthScreen(vm: AppViewModel) {
                     Spacer(Modifier.height(10.dp))
                     Field(supabaseKey, { supabaseKey = it }, "Anon public key")
                     Spacer(Modifier.height(10.dp))
-                    SecondaryButton("Save Supabase settings") {
+                    SecondaryButton("Save Supabase settings", onClick = {
                         scope.launch {
                             vm.saveSupabase(supabaseUrl, supabaseKey)
                                 .onSuccess { error = "" }
                                 .onFailure { error = it.message ?: "Invalid settings" }
                         }
-                    }
+                    })
                     Text(
                         "Run supabase/schema.sql in your project first.",
                         style = MaterialTheme.typography.bodySmall,
