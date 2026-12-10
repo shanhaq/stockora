@@ -38,6 +38,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.zyvo.stockora.data.*
 import com.zyvo.stockora.ui.AppViewModel
+import com.zyvo.stockora.ui.components.DividerLine
+import com.zyvo.stockora.ui.components.formatDate
 import com.zyvo.stockora.ui.screens.*
 import com.zyvo.stockora.ui.theme.StockoraTheme
 import kotlinx.coroutines.launch

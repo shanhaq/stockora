@@ -47,29 +47,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         .distinctUntilChanged()
         .flatMapLatest { id -> if (id.isBlank()) flowOf(fallback) else block(id) }
 
-    val products: StateFlow<List<Product>> = shopFlow(emptyList<List<Product>>()) { db.productDao().observeAll(it) }
+    val products: StateFlow<List<Product>> = shopFlow(emptyList<Product>()) { db.productDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val lowStock: StateFlow<List<Product>> = shopFlow(emptyList<List<Product>>()) { db.productDao().observeLowStock(it) }
+    val lowStock: StateFlow<List<Product>> = shopFlow(emptyList<Product>()) { db.productDao().observeLowStock(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val suppliers: StateFlow<List<Supplier>> = shopFlow(emptyList<List<Supplier>>()) { db.supplierDao().observeAll(it) }
+    val suppliers: StateFlow<List<Supplier>> = shopFlow(emptyList<Supplier>()) { db.supplierDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val categories: StateFlow<List<Category>> = shopFlow(emptyList<List<Category>>()) { db.categoryDao().observeAll(it) }
+    val categories: StateFlow<List<Category>> = shopFlow(emptyList<Category>()) { db.categoryDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val invoices: StateFlow<List<PurchaseInvoice>> = shopFlow(emptyList<List<PurchaseInvoice>>()) { db.purchaseDao().observeInvoices(it) }
+    val invoices: StateFlow<List<PurchaseInvoice>> = shopFlow(emptyList<PurchaseInvoice>()) { db.purchaseDao().observeInvoices(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val returns: StateFlow<List<SupplierReturn>> = shopFlow(emptyList<List<SupplierReturn>>()) { db.returnDao().observeAll(it) }
+    val returns: StateFlow<List<SupplierReturn>> = shopFlow(emptyList<SupplierReturn>()) { db.returnDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val notifications: StateFlow<List<NotificationEntity>> = shopFlow(emptyList<List<NotificationEntity>>()) { db.notificationDao().observeAll(it) }
+    val notifications: StateFlow<List<NotificationEntity>> = shopFlow(emptyList<NotificationEntity>()) { db.notificationDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val unreadCount: StateFlow<Int> = shopFlow(0) { db.notificationDao().observeUnreadCount(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
-    val movements: StateFlow<List<StockMovement>> = shopFlow(emptyList<List<StockMovement>>()) { db.movementDao().observeRecent(it, 60) }
+    val movements: StateFlow<List<StockMovement>> = shopFlow(emptyList<StockMovement>()) { db.movementDao().observeRecent(it, 60) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val batches: StateFlow<List<InventoryBatch>> = shopFlow(emptyList<List<InventoryBatch>>()) { db.batchDao().observeActive(it) }
+    val batches: StateFlow<List<InventoryBatch>> = shopFlow(emptyList<InventoryBatch>()) { db.batchDao().observeActive(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val users: StateFlow<List<User>> = shopFlow(emptyList<List<User>>()) { db.userDao().observeAll(it) }
+    val users: StateFlow<List<User>> = shopFlow(emptyList<User>()) { db.userDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val devices: StateFlow<List<Device>> = shopFlow(emptyList<List<Device>>()) { db.deviceDao().observeAll(it) }
+    val devices: StateFlow<List<Device>> = shopFlow(emptyList<Device>()) { db.deviceDao().observeAll(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _ready = MutableStateFlow(false)
